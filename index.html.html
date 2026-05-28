@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cegid Hub — Centre de connaissances</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f7f7f5; color: #1a1a1a; display: flex; height: 100vh; overflow: hidden; font-size: 14px; }
+
+  /* SIDEBAR */
+  .sidebar { width: 240px; background: #fbfbfa; border-right: 1px solid #e8e8e5; display: flex; flex-direction: column; flex-shrink: 0; overflow-y: auto; }
+  .sidebar-logo { padding: 18px 16px 12px; border-bottom: 1px solid #e8e8e5; }
+  .sidebar-logo .logo-row { display: flex; align-items: center; gap: 10px; margin-bottom: 2px; }
+  .sidebar-logo .logo-icon { width: 28px; height: 28px; background: linear-gradient(135deg, #7c5cfc, #5b3ff0); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .sidebar-logo .logo-name { font-weight: 700; font-size: 15px; color: #1a1a1a; }
+  .sidebar-logo .logo-sub { font-size: 12px; color: #9b9b9b; margin-left: 38px; }
+  .sidebar-logo .logo-version { font-size: 11px; color: #e8531a; font-weight: 600; margin-left: 38px; margin-top: 1px; display: flex; align-items: center; gap: 4px; }
+
+  .sidebar-section { padding: 12px 8px 4px; }
+  .sidebar-section-label { font-size: 11px; font-weight: 600; color: #9b9b9b; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 8px; margin-bottom: 4px; }
+  .sidebar-item { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 6px; cursor: pointer; color: #374151; font-size: 13.5px; transition: background 0.1s; }
+  .sidebar-item:hover, .sidebar-item.active { background: #ebebea; }
+  .sidebar-item .item-icon { font-size: 16px; width: 20px; text-align: center; }
+  .sidebar-item .product-dot { width: 20px; height: 20px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; flex-shrink: 0; }
+  .sidebar-item .badge-new { font-size: 10px; background: #7c5cfc; color: #fff; border-radius: 4px; padding: 1px 6px; margin-left: auto; font-weight: 600; }
+
+  .sidebar-bottom { margin-top: auto; padding: 12px; }
+  .sidebar-help { background: linear-gradient(135deg, #7c5cfc, #5b3ff0); border-radius: 10px; padding: 14px; color: #fff; }
+  .sidebar-help .help-title { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+  .sidebar-help .help-sub { font-size: 12px; opacity: 0.85; line-height: 1.4; margin-bottom: 10px; }
+  .sidebar-help .help-btn { background: rgba(255,255,255,0.2); border: none; color: #fff; font-size: 12px; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-family: inherit; font-weight: 600; }
+
+  /* MAIN */
+  .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+  /* CONTENT */
+  .content { flex: 1; overflow-y: auto; padding: 32px 36px; }
+
+  /* HERO */
+  .hero { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 32px; }
+  .hero-text h1 { font-size: 30px; font-weight: 800; color: #1a1a1a; line-height: 1.2; }
+  .hero-text h1 span { color: #7c5cfc; }
+  .hero-text p { margin-top: 10px; font-size: 14px; color: #6b7280; line-height: 1.6; max-width: 440px; }
+  .hero-mascot { width: 160px; height: 110px; background: linear-gradient(135deg, #ede9fe, #ddd6fe); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 60px; flex-shrink: 0; position: relative; }
+  .hero-mascot .speech { position: absolute; top: -18px; right: -10px; background: #fff; border: 1.5px solid #e8e8e5; border-radius: 10px; padding: 6px 10px; font-size: 11px; font-weight: 600; color: #7c5cfc; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+  /* SECTION TITLE */
+  .section-title { font-size: 15px; font-weight: 700; color: #1a1a1a; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+
+  /* PRODUCT GRID */
+  .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 30px; }
+  .product-card { background: #fff; border: 1px solid #e8e8e5; border-radius: 12px; padding: 18px; cursor: pointer; transition: box-shadow 0.15s, transform 0.15s; }
+  .product-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); transform: translateY(-1px); }
+  .product-card-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .product-card-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; color: #fff; flex-shrink: 0; }
+  .product-card-name { font-weight: 700; font-size: 14px; color: #1a1a1a; }
+  .product-card-desc { font-size: 12.5px; color: #6b7280; line-height: 1.45; margin-bottom: 12px; }
+  .product-card-badge { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 20px; }
+
+  /* ACTIONS */
+  .actions-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 30px; }
+  .action-card { background: #fff; border: 1px solid #e8e8e5; border-radius: 10px; padding: 14px; cursor: pointer; transition: box-shadow 0.12s; display: flex; gap: 12px; align-items: flex-start; }
+  .action-card:hover { box-shadow: 0 3px 10px rgba(0,0,0,0.07); }
+  .action-card-icon { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .action-card-title { font-weight: 600; font-size: 13px; color: #1a1a1a; line-height: 1.3; margin-bottom: 4px; }
+  .action-card-sub { font-size: 11.5px; color: #9b9b9b; }
+  .action-card-time { font-size: 11px; color: #9b9b9b; display: flex; align-items: center; gap: 4px; margin-top: 5px; }
+  .badge-new-small { background: #fef3c7; color: #92400e; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px; }
+
+  /* TIP BOX */
+  .tip-box { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1px solid #fde68a; border-radius: 12px; padding: 20px 24px; margin-bottom: 30px; display: flex; align-items: center; gap: 20px; }
+  .tip-trophy { font-size: 36px; }
+  .tip-content { flex: 1; }
+  .tip-title { font-weight: 700; font-size: 15px; color: #1a1a1a; margin-bottom: 4px; }
+  .tip-body { font-size: 13px; color: #6b7280; line-height: 1.5; }
+  .tip-body a { color: #7c5cfc; font-weight: 600; text-decoration: none; }
+  .tip-right { text-align: center; font-size: 12px; font-weight: 600; color: #92400e; line-height: 1.4; }
+  .tip-right span { font-size: 28px; display: block; margin-bottom: 4px; }
+
+  /* BOTTOM STRIP */
+  .bottom-strip { border-top: 1px solid #e8e8e5; padding: 10px 36px; font-size: 12px; color: #9b9b9b; display: flex; align-items: center; gap: 6px; }
+  .feedback-btn { margin-left: auto; background: #7c5cfc; color: #fff; border: none; font-family: inherit; font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
+
+  /* RIGHT PANEL */
+  .right-panel { width: 280px; background: #fbfbfa; border-left: 1px solid #e8e8e5; display: flex; flex-direction: column; overflow-y: auto; padding: 20px 16px; gap: 20px; flex-shrink: 0; }
+
+  /* SEARCH */
+  .search-box { border: 1px solid #e8e8e5; border-radius: 8px; background: #fff; padding: 8px 12px; display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+  .search-box input { border: none; outline: none; font-family: inherit; font-size: 13px; color: #9b9b9b; flex: 1; background: transparent; }
+  .search-box .kbd { font-size: 10px; color: #9b9b9b; background: #f0f0ee; border: 1px solid #ddd; border-radius: 4px; padding: 1px 5px; }
+
+  .panel-section-title { font-size: 13px; font-weight: 700; color: #1a1a1a; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+
+  /* IA SEARCH */
+  .ia-panel { background: #fff; border: 1px solid #e8e8e5; border-radius: 10px; padding: 14px; margin-bottom: 4px; }
+  .ia-panel p { font-size: 12.5px; color: #6b7280; line-height: 1.5; margin-bottom: 10px; }
+  .ia-input-row { display: flex; gap: 6px; align-items: center; }
+  .ia-input { border: 1px solid #e8e8e5; border-radius: 8px; padding: 8px 10px; font-size: 12px; color: #9b9b9b; flex: 1; font-family: inherit; background: #f7f7f5; outline: none; }
+  .ia-btn { background: #7c5cfc; border: none; color: #fff; border-radius: 8px; width: 30px; height: 30px; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+
+  .suggestions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .suggestion-tag { font-size: 11px; background: #f0f0ee; border: 1px solid #e8e8e5; border-radius: 20px; padding: 3px 10px; color: #6b7280; cursor: pointer; }
+  .suggestion-tag:hover { background: #ebebea; }
+
+  /* NEWS */
+  .news-item { padding: 8px 0; border-bottom: 1px solid #f0f0ee; }
+  .news-item:last-child { border-bottom: none; }
+  .news-item-title { font-size: 13px; font-weight: 600; color: #1a1a1a; margin-bottom: 2px; }
+  .news-item-desc { font-size: 12px; color: #9b9b9b; }
+  .news-item-time { font-size: 11px; color: #c4c4bf; margin-top: 2px; }
+
+  /* TOP ARTICLES */
+  .top-article { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid #f0f0ee; }
+  .top-article:last-child { border-bottom: none; }
+  .top-num { font-size: 13px; font-weight: 700; color: #d4d4ce; width: 16px; flex-shrink: 0; }
+  .top-title { font-size: 12.5px; color: #374151; flex: 1; line-height: 1.35; }
+  .top-views { font-size: 11px; color: #9b9b9b; white-space: nowrap; }
+
+  /* QUOTE */
+  .quote-box { background: linear-gradient(135deg, #7c5cfc, #5b3ff0); border-radius: 10px; padding: 14px; color: #fff; }
+  .quote-text { font-size: 12.5px; font-style: italic; line-height: 1.5; margin-bottom: 8px; }
+  .quote-author { font-size: 11px; opacity: 0.8; }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #ddd; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-row">
+      <div class="logo-icon">🚀</div>
+      <span class="logo-name">Cegid Hub</span>
+    </div>
+    <div class="logo-sub">Centre de connaissances</div>
+    <div class="logo-version">🔥 Version 2.0</div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-item active">
+      <span class="item-icon">🏠</span> Accueil
+    </div>
+    <div class="sidebar-item">
+      <span class="item-icon">🔍</span> Recherche IA
+      <span class="badge-new">NOUVEAU</span>
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Nos produits</div>
+    <div class="sidebar-item">
+      <span class="product-dot" style="background:#7c5cfc;">Q</span> CegidQuadra
+    </div>
+    <div class="sidebar-item">
+      <span class="product-dot" style="background:#1D9E75;">E</span> CegidExpert
+    </div>
+    <div class="sidebar-item">
+      <span class="product-dot" style="background:#378ADD;">L</span> CegidLoop
+    </div>
+    <div class="sidebar-item">
+      <span class="product-dot" style="background:#EF9F27;">S</span> Shine
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Parcours client</div>
+    <div class="sidebar-item"><span class="item-icon">🔓</span> Activation portail</div>
+    <div class="sidebar-item"><span class="item-icon">🚀</span> Onboarding client</div>
+    <div class="sidebar-item"><span class="item-icon">📣</span> Communication client</div>
+    <div class="sidebar-item"><span class="item-icon">🛠️</span> Support & dépannage</div>
+    <div class="sidebar-item"><span class="item-icon">🎓</span> Formation</div>
+    <div class="sidebar-item"><span class="item-icon">⚡</span> Optimisation</div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Ressources transverses</div>
+    <div class="sidebar-item"><span class="item-icon">📋</span> Templates & modèles</div>
+    <div class="sidebar-item"><span class="item-icon">💬</span> Scripts & argumentaires</div>
+    <div class="sidebar-item"><span class="item-icon">❓</span> FAQ générale</div>
+    <div class="sidebar-item"><span class="item-icon">📰</span> Actualités produit</div>
+  </div>
+
+  <div class="sidebar-bottom">
+    <div class="sidebar-help">
+      <div class="help-title">Besoin d'aide ? 👋</div>
+      <div class="help-sub">Demandez à l'IA ou contactez l'équipe Support !</div>
+      <button class="help-btn">→ Contacter</button>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+  <div class="content">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Bienvenue dans votre<br><span>Centre de connaissances</span> 👋</h1>
+        <p>Tout ce qu'il vous faut pour réussir avec nos solutions et accompagner vos clients au quotidien.</p>
+      </div>
+      <div class="hero-mascot">
+        🧠
+        <div class="speech">Une question ?<br>Je suis là !</div>
+      </div>
+    </div>
+
+    <!-- PRODUITS -->
+    <div class="section-title">🚀 Accès rapide par produit</div>
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-card-top">
+          <div class="product-card-icon" style="background:#7c5cfc;">Q</div>
+          <div class="product-card-name">CegidQuadra</div>
+        </div>
+        <div class="product-card-desc">La production comptable nouvelle génération</div>
+        <span class="product-card-badge" style="background:#ede9fe;color:#5b3ff0;">42 articles</span>
+      </div>
+      <div class="product-card">
+        <div class="product-card-top">
+          <div class="product-card-icon" style="background:#1D9E75;">E</div>
+          <div class="product-card-name">CegidExpert</div>
+        </div>
+        <div class="product-card-desc">La suite comptable pour les experts</div>
+        <span class="product-card-badge" style="background:#e1f5ee;color:#0F6E56;">38 articles</span>
+      </div>
+      <div class="product-card">
+        <div class="product-card-top">
+          <div class="product-card-icon" style="background:#378ADD;">L</div>
+          <div class="product-card-name">CegidLoop</div>
+        </div>
+        <div class="product-card-desc">La collaboration client réinventée</div>
+        <span class="product-card-badge" style="background:#e6f1fb;color:#185FA5;">35 articles</span>
+      </div>
+      <div class="product-card">
+        <div class="product-card-top">
+          <div class="product-card-icon" style="background:#EF9F27;">S</div>
+          <div class="product-card-name">Shine</div>
+        </div>
+        <div class="product-card-desc">La banque pro qui simplifie la vie des indépendants</div>
+        <span class="product-card-badge" style="background:#faeeda;color:#854F0B;">28 articles</span>
+      </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="section-title">⚡ Actions fréquentes</div>
+    <div class="actions-grid">
+      <div class="action-card">
+        <div class="action-card-icon" style="background:#e6f1fb;">👤</div>
+        <div>
+          <div class="action-card-title">Activer un portail client</div>
+          <div class="action-card-sub">Guide pas à pas</div>
+          <div class="action-card-time">⏱ 5 min</div>
+        </div>
+      </div>
+      <div class="action-card">
+        <div class="action-card-icon" style="background:#eaf3de;">✅</div>
+        <div>
+          <div class="action-card-title">Onboarder un client</div>
+          <div class="action-card-sub">Checklist complète</div>
+          <div class="action-card-time">⏱ 15 min</div>
+        </div>
+      </div>
+      <div class="action-card">
+        <div class="action-card-icon" style="background:#eeedfe;">✉️</div>
+        <div>
+          <div class="action-card-title">Communiquer avec un client</div>
+          <div class="action-card-sub">Modèles & conseils</div>
+          <div class="action-card-time">⏱ 10 min</div>
+        </div>
+      </div>
+      <div class="action-card">
+        <div class="action-card-icon" style="background:#faece7;">🔧</div>
+        <div>
+          <div class="action-card-title">Résoudre un problème</div>
+          <div class="action-card-sub">Solutions rapides</div>
+          <div class="action-card-time">⏱ 8 min</div>
+        </div>
+      </div>
+      <div class="action-card">
+        <div class="action-card-icon" style="background:#e1f5ee;">🎓</div>
+        <div>
+          <div class="action-card-title">Former un collaborateur</div>
+          <div class="action-card-sub">Parcours & ressources</div>
+          <div class="action-card-time">⏱ 20 min</div>
+        </div>
+      </div>
+      <div class="action-card">
+        <div class="action-card-icon" style="background:#faeeda;">📈</div>
+        <div>
+          <div class="action-card-title">Optimiser l'utilisation</div>
+          <div class="action-card-sub">Astuces & bonnes pratiques</div>
+          <div class="action-card-time">⏱ 12 min</div>
+        </div>
+      </div>
+      <div class="action-card">
+        <div class="action-card-icon" style="background:#fbeaf0;">💬</div>
+        <div>
+          <div class="action-card-title">Scripts commerciaux</div>
+          <div class="action-card-sub">Argumentaires prêts à l'emploi</div>
+          <div class="action-card-time">⏱ 7 min</div>
+        </div>
+      </div>
+      <div class="action-card">
+        <div class="action-card-icon" style="background:#f1efe8;">🎁</div>
+        <div>
+          <div class="action-card-title">Nouveautés produits</div>
+          <div class="action-card-sub">Dernières mises à jour</div>
+          <div class="action-card-time"><span class="badge-new-small">NOUVEAU</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIP -->
+    <div class="tip-box">
+      <div class="tip-trophy">🏆</div>
+      <div class="tip-content">
+        <div class="tip-title">💡 Gagnez 2h par semaine ⏱️</div>
+        <div class="tip-body">En utilisant les automatisations Loop + Shine pour le suivi des factures clients.<br>
+        Découvrez le <a href="#">guide complet ici →</a></div>
+      </div>
+      <div class="tip-right">
+        <span>😊</span>
+        Moins de saisie,<br>plus de temps pour<br>vos clients !
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM STRIP -->
+  <div class="bottom-strip">
+    ⭐ <strong>Une idée d'amélioration ?</strong> Votre avis compte !
+    <button class="feedback-btn">Donnez votre feedback</button>
+    <span style="margin-left:16px;">Dernière mise à jour : 24/05/2024 &nbsp;·&nbsp; par Équipe Knowledge 👥+3</span>
+  </div>
+</div>
+
+<!-- RIGHT PANEL -->
+<aside class="right-panel">
+
+  <div class="search-box">
+    <span>🔍</span>
+    <input type="text" placeholder="Rechercher dans la base...">
+    <span class="kbd">Ctrl K</span>
+  </div>
+
+  <div>
+    <div class="panel-section-title">✨ Recherche IA</div>
+    <div class="ia-panel">
+      <p>Posez votre question en langage naturel, l'IA vous trouve la réponse instantanément.</p>
+      <div class="ia-input-row">
+        <input class="ia-input" type="text" placeholder="Ex : Comment activer le portail Loop pour un cabinet multi-sites ?">
+        <button class="ia-btn">→</button>
+      </div>
+      <div class="suggestions">
+        <span class="suggestion-tag">Activation portail</span>
+        <span class="suggestion-tag">Dépannage connexion</span>
+        <span class="suggestion-tag">Modèle email relance</span>
+        <span class="suggestion-tag">Formation Loop</span>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="panel-section-title">🎁 Nouveautés <span style="margin-left:auto;font-size:11px;font-weight:400;color:#7c5cfc;cursor:pointer;">Voir tout</span></div>
+    <div class="news-item">
+      <div class="news-item-title">✨ Nouvelle intégration Loop x Quadra</div>
+      <div class="news-item-desc">Synchronisation automatique des dossiers</div>
+      <div class="news-item-time">Il y a 2 jours</div>
+    </div>
+    <div class="news-item">
+      <div class="news-item-title">🎨 Shine : nouveaux modèles de devis</div>
+      <div class="news-item-desc">Plus rapides, plus pros !</div>
+      <div class="news-item-time">Il y a 5 jours</div>
+    </div>
+    <div class="news-item">
+      <div class="news-item-title">🧠 IA : résumés automatiques disponibles</div>
+      <div class="news-item-desc">Gagnez du temps dans vos lectures</div>
+      <div class="news-item-time">Il y a 1 semaine</div>
+    </div>
+  </div>
+
+  <div>
+    <div class="panel-section-title">📊 Top articles cette semaine</div>
+    <div class="top-article">
+      <span class="top-num">1</span>
+      <span class="top-title">Activer le portail CegidLoop en 5 étapes</span>
+      <span class="top-views">1 248 vues</span>
+    </div>
+    <div class="top-article">
+      <span class="top-num">2</span>
+      <span class="top-title">Erreurs de synchronisation courantes</span>
+      <span class="top-views">856 vues</span>
+    </div>
+    <div class="top-article">
+      <span class="top-num">3</span>
+      <span class="top-title">Modèle d'email – Invitation client Loop</span>
+      <span class="top-views">642 vues</span>
+    </div>
+  </div>
+
+  <div class="quote-box">
+    <div class="quote-text">"Une bonne doc aujourd'hui, c'est moins de stress demain !"</div>
+    <div class="quote-author">— L'équipe Knowledge 💜</div>
+  </div>
+
+</aside>
+
+</body>
+</html>
